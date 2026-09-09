@@ -1,142 +1,234 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Work | Issam El-Boudy</title>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>My Work | Issam El-Boudy</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
 
         html {
             scroll-behavior: smooth;
         }
 
         body {
-            min-height: 100vh;
-
-            background:
-                radial-gradient(
-                    circle at 20% 20%,
-                    rgba(255, 0, 0, .14),
-                    transparent 30%
-                ),
-                radial-gradient(
-                    circle at 80% 70%,
-                    rgba(255, 0, 0, .10),
-                    transparent 30%
-                ),
-                #050505;
-
-            color: white;
-
-            font-family: Arial, Helvetica, sans-serif;
-
             overflow-x: hidden;
         }
 
-        /* ================= PAGE TRANSITION ================= */
 
-        .page-transition {
-            position: fixed;
-            inset: 0;
+        /* =========================
+           NAVBAR
+        ========================= */
 
-            z-index: 9999999;
-
-            background: #080808;
-
-            transform: translateY(100%);
-
-            pointer-events: none;
-
-            overflow: hidden;
+        .navbar {
+            position: relative;
+            z-index: 99999;
+            pointer-events: auto;
         }
 
-        .page-transition::before {
-            content: "";
+        .navbar * {
+            pointer-events: auto;
+        }
 
-            position: absolute;
-            inset: 0;
+        .navbar .nav-links {
+            position: relative;
+            z-index: 100000;
+        }
+
+        .navbar .nav-links a {
+            position: relative;
+            z-index: 100001;
+            display: inline-block;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: all .3s ease;
+        }
+
+        .navbar .nav-links a:hover {
+            color: #ff0000;
+            transform: translateY(-2px);
+        }
+
+        .navbar .logo {
+            background: linear-gradient(
+                90deg,
+                #8b0000,
+                #ff0000,
+                #ff6666,
+                #8b0000
+            );
+
+            background-size: 300% auto;
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            animation: gradientMove 4s linear infinite;
+        }
+
+        @keyframes gradientMove {
+
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 300% center;
+            }
+
+        }
+
+
+        /* =====================================================
+           PAGE TRANSITION
+           SAME AS ABOUT / CONTACT
+        ===================================================== */
+
+        .page-transition {
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            z-index:
+                9999999;
+
+            background:
+                #080808;
+
+            transform:
+                translateY(100%);
+
+            pointer-events:
+                none;
+
+            overflow:
+                hidden;
+        }
+
+
+        .page-transition::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            inset:
+                0;
 
             background:
                 radial-gradient(
                     circle at 50% 50%,
-                    rgba(255, 0, 0, .55),
+                    rgba(255, 0, 0, 0.55),
                     transparent 35%
                 );
-
-            opacity: .7;
         }
 
-        .page-transition::after {
-            content: "ISSAM";
 
-            position: absolute;
+        .transition-logo {
 
-            top: 50%;
-            left: 50%;
+            position:
+                absolute;
 
-            transform: translate(-50%, -50%);
+            top:
+                50%;
 
-            color: white;
+            left:
+                50%;
 
-            font-size: clamp(35px, 7vw, 90px);
+            transform:
+                translate(-50%, -40%);
 
-            font-weight: 900;
+            color:
+                #ffffff;
 
-            letter-spacing: 8px;
+            font-size:
+                clamp(40px, 7vw, 100px);
 
-            opacity: 0;
+            font-weight:
+                900;
+
+            letter-spacing:
+                10px;
+
+            opacity:
+                0;
         }
+
 
         .page-transition.enter {
+
             animation:
-                transitionEnter .75s
+                transitionEnter 0.75s
                 cubic-bezier(.77, 0, .18, 1)
                 forwards;
         }
 
-        .page-transition.enter::after {
+
+        .page-transition.enter
+        .transition-logo {
+
             animation:
-                transitionLogo .75s ease forwards;
+                transitionLogo 0.75s ease forwards;
         }
+
 
         @keyframes transitionEnter {
 
             0% {
-                transform: translateY(100%);
+
+                transform:
+                    translateY(100%);
             }
 
             100% {
-                transform: translateY(0);
+
+                transform:
+                    translateY(0);
             }
 
         }
 
+
         @keyframes transitionLogo {
 
             0% {
-                opacity: 0;
+
+                opacity:
+                    0;
 
                 transform:
                     translate(-50%, -40%);
             }
 
-            45% {
-                opacity: 1;
+            40% {
+
+                opacity:
+                    1;
 
                 transform:
                     translate(-50%, -50%);
             }
 
             100% {
-                opacity: 0;
+
+                opacity:
+                    0;
 
                 transform:
                     translate(-50%, -60%);
@@ -144,580 +236,561 @@
 
         }
 
-        /* ================= NAVBAR ================= */
 
-        .navbar {
-            position: relative;
-
-            z-index: 99999;
-
-            width: 100%;
-
-            padding: 28px 7%;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            animation:
-                navIn 1s ease forwards;
-        }
-
-        .logo {
-            color: white;
-
-            text-decoration: none;
-
-            font-size: 25px;
-
-            font-weight: 900;
-
-            letter-spacing: 2px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    #fff,
-                    #ff2020,
-                    #fff
-                );
-
-            background-size: 200%;
-
-            -webkit-background-clip: text;
-
-            -webkit-text-fill-color: transparent;
-
-            animation:
-                gradientMove 4s linear infinite;
-        }
-
-        .nav-links {
-            display: flex;
-
-            gap: 35px;
-        }
-
-        .nav-links a {
-            position: relative;
-
-            color: #aaa;
-
-            text-decoration: none;
-
-            font-size: 14px;
-
-            font-weight: 700;
-
-            letter-spacing: 1px;
-
-            cursor: pointer;
-
-            transition: .3s ease;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: #ff2020;
-        }
-
-        .nav-links a::after {
-            content: "";
-
-            position: absolute;
-
-            left: 0;
-            bottom: -8px;
-
-            width: 0;
-            height: 2px;
-
-            background: #ff2020;
-
-            transition: .3s ease;
-        }
-
-        .nav-links a:hover::after,
-        .nav-links a.active::after {
-            width: 100%;
-        }
-
-        /* ================= WORK ================= */
+        /* =========================
+           WORK
+        ========================= */
 
         .work-page {
-            position: relative;
 
-            z-index: 2;
+            min-height: 100vh;
 
-            max-width: 1300px;
+            padding:
+                120px 80px;
 
-            margin: auto;
+            background-color:
+                #0a0a0a;
 
-            padding: 80px 7% 100px;
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
         }
 
-        .page-header {
-            text-align: center;
 
-            margin-bottom: 70px;
+        /* =========================
+           GLASS CONTAINER
+           SAME EFFECT AS CONTACT
+        ========================= */
 
-            opacity: 0;
+        .work-container {
 
-            transform: translateY(50px);
+            width:
+                100%;
 
-            animation:
-                headerIn 1s ease forwards;
+            max-width:
+                1400px;
 
-            animation-delay: .25s;
-        }
+            margin:
+                0 auto;
 
-        .small-title {
-            color: #ff2020;
+            text-align:
+                center;
 
-            font-size: 13px;
+            padding:
+                70px 50px;
 
-            font-weight: 800;
+            border:
+                1px solid #222;
 
-            letter-spacing: 5px;
-
-            margin-bottom: 18px;
-        }
-
-        .page-header h1 {
-            font-size:
-                clamp(55px, 10vw, 130px);
-
-            line-height: .9;
-
-            font-weight: 900;
-
-            letter-spacing: -5px;
+            border-radius:
+                25px;
 
             background:
                 linear-gradient(
-                    90deg,
-                    #fff,
-                    #ff2020,
-                    #fff
+                    145deg,
+                    rgba(255, 0, 0, .07),
+                    rgba(255, 255, 255, .015)
                 );
-
-            background-size: 200%;
-
-            -webkit-background-clip: text;
-
-            -webkit-text-fill-color: transparent;
-
-            animation:
-                gradientMove 5s linear infinite;
-        }
-
-        .page-header p {
-            max-width: 600px;
-
-            margin: 25px auto 0;
-
-            color: #888;
-
-            line-height: 1.8;
-
-            font-size: 15px;
-        }
-
-        /* ================= VIDEO GRID ================= */
-
-        .video-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(2, 1fr);
-
-            gap: 35px;
-        }
-
-        .video-card {
-            position: relative;
-
-            background: #0b0b0b;
-
-            border: 1px solid #222;
-
-            border-radius: 18px;
-
-            overflow: hidden;
-
-            opacity: 0;
-
-            transform:
-                translateY(80px)
-                scale(.95);
-
-            filter: blur(6px);
-
-            cursor: pointer;
-
-            transition:
-                transform .5s ease,
-                border-color .4s ease,
-                box-shadow .4s ease;
-        }
-
-        .video-card.show {
-            opacity: 1;
-
-            transform:
-                translateY(0)
-                scale(1);
-
-            filter: blur(0);
-
-            transition:
-                opacity .8s ease,
-                transform .8s cubic-bezier(.2,.8,.2,1),
-                filter .8s ease;
-        }
-
-        .video-card:hover {
-            transform:
-                translateY(-10px)
-                scale(1.015);
-
-            border-color:
-                rgba(255, 30, 30, .8);
-
-            box-shadow:
-                0 20px 60px
-                rgba(255, 0, 0, .18);
-        }
-
-        .video-wrapper {
-            position: relative;
-
-            aspect-ratio: 16 / 9;
-
-            overflow: hidden;
-
-            background: #000;
-        }
-
-        .video-wrapper video {
-            width: 100%;
-            height: 100%;
-
-            display: block;
-
-            object-fit: cover;
-
-            transition:
-                transform .6s ease;
-        }
-
-        .video-card:hover
-        .video-wrapper video {
-            transform: scale(1.04);
-        }
-
-        .play-overlay {
-            position: absolute;
-
-            inset: 0;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            background:
-                rgba(0, 0, 0, .18);
-
-            pointer-events: none;
-        }
-
-        .play-button {
-            width: 75px;
-            height: 75px;
-
-            border-radius: 50%;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            background:
-                rgba(255, 0, 0, .9);
-
-            box-shadow:
-                0 0 35px
-                rgba(255, 0, 0, .35);
-
-            transition: .35s ease;
-        }
-
-        .play-button::after {
-            content: "";
-
-            margin-left: 5px;
-
-            width: 0;
-            height: 0;
-
-            border-top:
-                10px solid transparent;
-
-            border-bottom:
-                10px solid transparent;
-
-            border-left:
-                15px solid white;
-        }
-
-        .video-card:hover
-        .play-button {
-            transform: scale(1.12);
-
-            box-shadow:
-                0 0 50px
-                rgba(255, 0, 0, .5);
-        }
-
-        .video-title {
-            padding: 20px 22px;
-
-            color: #ddd;
-
-            font-size: 14px;
-
-            font-weight: 700;
-
-            letter-spacing: 1px;
-
-            white-space: nowrap;
-
-            overflow: hidden;
-
-            text-overflow: ellipsis;
-
-            transition: .3s ease;
-        }
-
-        .video-card:hover
-        .video-title {
-            color: #ff2020;
-
-            padding-left: 28px;
-        }
-
-        .empty-work {
-            grid-column: 1 / -1;
-
-            text-align: center;
-
-            color: #666;
-
-            padding: 80px 20px;
-        }
-
-        /* ================= VIDEO MODAL ================= */
-
-        .video-modal {
-            position: fixed;
-
-            inset: 0;
-
-            z-index: 999999;
-
-            background:
-                rgba(0, 0, 0, .94);
-
-            backdrop-filter: blur(15px);
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            padding: 30px;
-
-            opacity: 0;
-
-            visibility: hidden;
-
-            transition:
-                opacity .35s ease,
-                visibility .35s ease;
-        }
-
-        .video-modal.active {
-            opacity: 1;
-
-            visibility: visible;
-        }
-
-        .modal-content {
-            position: relative;
-
-            width: min(1100px, 95vw);
-
-            transform: scale(.85);
-
-            transition:
-                transform .4s
-                cubic-bezier(.2,.8,.2,1);
-        }
-
-        .video-modal.active
-        .modal-content {
-            transform: scale(1);
-        }
-
-        .modal-content video {
-            width: 100%;
-
-            max-height: 85vh;
-
-            display: block;
-
-            background: #000;
-
-            border-radius: 12px;
 
             box-shadow:
                 0 30px 100px
-                rgba(0, 0, 0, .8);
+                rgba(0, 0, 0, .4);
+
+            opacity:
+                0;
+
+            transform:
+                translateY(60px)
+                scale(.96);
+
+            filter:
+                blur(5px);
+
+            animation:
+                workContainerIn 1s
+                cubic-bezier(.2,.8,.2,1)
+                forwards;
+
+            animation-delay:
+                .25s;
         }
 
-        .close-modal {
-            position: absolute;
 
-            top: -55px;
-            right: 0;
+        @keyframes workContainerIn {
 
-            width: 42px;
-            height: 42px;
+            to {
 
-            border: 1px solid #444;
+                opacity:
+                    1;
 
-            border-radius: 50%;
+                transform:
+                    translateY(0)
+                    scale(1);
+
+                filter:
+                    blur(0);
+            }
+
+        }
+
+
+        .work-tag {
+
+            color:
+                #ff0000;
+
+            font-size:
+                13px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                5px;
+
+            margin-bottom:
+                20px;
+        }
+
+
+        /* =========================
+           MY WORK TITLE
+           SAME AS ABOUT
+        ========================= */
+
+        .work-title {
+
+            font-family:
+                'Plus Jakarta Sans',
+                sans-serif;
+
+            font-size:
+                clamp(55px, 9vw, 125px);
+
+            line-height:
+                0.88;
+
+            font-weight:
+                900;
+
+            letter-spacing:
+                -5px;
+
+            margin:
+                0 auto 65px;
+
+            text-transform:
+                uppercase;
 
             background:
-                rgba(20, 20, 20, .9);
+                linear-gradient(
+                    90deg,
+                    #ffffff,
+                    #ff2020,
+                    #ffffff,
+                    #ff2020,
+                    #ffffff
+                );
 
-            color: white;
+            background-size:
+                250%;
 
-            font-size: 22px;
+            -webkit-background-clip:
+                text;
 
-            cursor: pointer;
+            -webkit-text-fill-color:
+                transparent;
 
-            transition: .3s ease;
+            background-clip:
+                text;
+
+            animation:
+                workTitleGradient 5s linear infinite,
+                workTitleIn 1s ease forwards;
+
+            opacity:
+                0;
         }
 
-        .close-modal:hover {
-            background: #ff2020;
 
-            border-color: #ff2020;
-
-            transform: rotate(90deg);
-        }
-
-        /* ================= ANIMATIONS ================= */
-
-        @keyframes navIn {
+        @keyframes workTitleIn {
 
             from {
-                opacity: 0;
-                transform: translateY(-25px);
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(50px)
+                    scale(.95);
             }
 
             to {
-                opacity: 1;
-                transform: translateY(0);
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
             }
 
         }
 
-        @keyframes headerIn {
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-        }
-
-        @keyframes gradientMove {
+        @keyframes workTitleGradient {
 
             0% {
-                background-position: 0%;
+
+                background-position:
+                    0%;
             }
 
             100% {
-                background-position: 200%;
+
+                background-position:
+                    200%;
             }
 
         }
 
-        /* ================= MOBILE ================= */
 
-        @media (max-width: 800px) {
+        /* =========================
+           CATEGORIES
+        ========================= */
 
-            .navbar {
-                padding: 22px 6%;
+        .work-categories {
 
-                flex-direction: column;
+            display:
+                flex;
 
-                gap: 22px;
-            }
+            flex-wrap:
+                wrap;
 
-            .nav-links {
-                gap: 20px;
+            justify-content:
+                center;
 
-                flex-wrap: wrap;
+            gap:
+                18px;
 
-                justify-content: center;
-            }
+            margin-bottom:
+                60px;
+        }
 
-            .nav-links a {
-                font-size: 12px;
-            }
+
+        .category-button {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            min-width:
+                150px;
+
+            padding:
+                18px 30px;
+
+            border:
+                1px solid rgba(255,255,255,.15);
+
+            border-radius:
+                50px;
+
+            color:
+                #ffffff;
+
+            text-decoration:
+                none;
+
+            font-size:
+                14px;
+
+            font-weight:
+                700;
+
+            letter-spacing:
+                2px;
+
+            transition:
+                all .35s ease;
+        }
+
+
+        .category-button:hover {
+
+            background:
+                #ff0000;
+
+            border-color:
+                #ff0000;
+
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 10px 30px
+                rgba(255,0,0,.25);
+        }
+
+
+        .category-button.active {
+
+            background:
+                #ff0000;
+
+            border-color:
+                #ff0000;
+
+            box-shadow:
+                0 10px 30px
+                rgba(255,0,0,.3);
+        }
+
+
+        /* =========================
+           SELECTED CATEGORY
+        ========================= */
+
+        .selected-category {
+
+            margin-bottom:
+                35px;
+        }
+
+
+        .category-label {
+
+            color:
+                #ff0000;
+
+            font-size:
+                13px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                5px;
+        }
+
+
+        /* =========================
+           VIDEOS
+        ========================= */
+
+        .videos-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap:
+                30px;
+
+            width:
+                100%;
+        }
+
+
+        .video-card {
+
+            width:
+                100%;
+
+            background:
+                #121212;
+
+            border-radius:
+                12px;
+
+            overflow:
+                hidden;
+
+            border:
+                1px solid rgba(255,255,255,.08);
+
+            transition:
+                transform .4s ease,
+                border-color .4s ease;
+        }
+
+
+        .video-card:hover {
+
+            transform:
+                translateY(-5px);
+
+            border-color:
+                rgba(255,255,255,.25);
+        }
+
+
+        .video-card video {
+
+            width:
+                100%;
+
+            height:
+                auto;
+
+            display:
+                block;
+
+            background:
+                #000;
+        }
+
+
+        .video-title {
+
+            padding:
+                20px;
+
+            font-size:
+                15px;
+
+            font-weight:
+                500;
+
+            color:
+                #e4e4e7;
+
+            letter-spacing:
+                .5px;
+        }
+
+
+        .no-videos {
+
+            color:
+                #777;
+
+            font-size:
+                16px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 900px) {
 
             .work-page {
+
                 padding:
-                    60px 6% 80px;
+                    100px 40px;
             }
 
-            .video-grid {
-                grid-template-columns: 1fr;
 
-                gap: 25px;
+            .work-container {
+
+                padding:
+                    55px 35px;
             }
 
-            .play-button {
-                width: 60px;
-                height: 60px;
+
+            .videos-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
             }
+
         }
+
+
+        @media (max-width: 600px) {
+
+            .work-page {
+
+                padding:
+                    80px 25px;
+            }
+
+
+            .work-container {
+
+                padding:
+                    45px 20px;
+
+                border-radius:
+                    22px;
+            }
+
+
+            .work-categories {
+
+                gap:
+                    12px;
+            }
+
+
+            .category-button {
+
+                min-width:
+                    120px;
+
+                padding:
+                    15px 20px;
+
+                font-size:
+                    12px;
+            }
+
+
+            .videos-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
     </style>
+
 </head>
+
 
 <body>
 
-    <!-- PAGE TRANSITION -->
+
+    <!-- =====================================================
+         PAGE TRANSITION
+    ===================================================== -->
 
     <div
         class="page-transition"
         id="pageTransition">
+
+        <div class="transition-logo">
+            ISSAM
+        </div>
+
     </div>
 
 
-    <!-- NAVBAR -->
+    <!-- =========================
+         NAVBAR
+    ========================= -->
 
     <nav class="navbar">
 
-        <a href="/" class="logo">
+        <div class="logo">
             ISSAM
-        </a>
+        </div>
+
 
         <div class="nav-links">
 
@@ -725,7 +798,7 @@
                 HOME
             </a>
 
-            <a href="/work" class="active">
+            <a href="/work">
                 WORK
             </a>
 
@@ -742,165 +815,250 @@
     </nav>
 
 
-    <!-- WORK -->
+    <!-- =========================
+         WORK
+    ========================= -->
 
-    <main class="work-page">
+    <section class="work-page">
 
-        <header class="page-header">
+        <div class="work-container">
 
-            <div class="small-title">
-                SELECTED PROJECTS
-            </div>
+            <p class="work-tag">
+                SELECTED WORK
+            </p>
 
-            <h1>
+
+            <h1 class="work-title">
                 MY WORK
             </h1>
 
-            <p>
-                A collection of cinematic edits,
-                creative projects and visual stories
-                crafted with passion.
-            </p>
 
-        </header>
+            <!-- =========================
+                 CATEGORIES
+            ========================= -->
+
+            <div class="work-categories">
+
+                {% for category in categories %}
+
+                <a
+                    href="/work/{{ category }}"
+                    class="category-button {% if selected_category == category %}active{% endif %}"
+                >
+                    {{ category }}
+                </a>
+
+                {% endfor %}
+
+            </div>
 
 
-        <section class="video-grid">
+            <!-- =========================
+                 SELECTED CATEGORY
+            ========================= -->
 
-            {% for video in videos %}
+            {% if selected_category %}
 
-            <div
-                class="video-card"
-                data-video="{{ url_for('static', filename='videos/' + video.url_encoded) }}">
+            <div class="selected-category">
 
-                <div class="video-wrapper">
-
-                    <video
-                        preload="metadata"
-                        muted
-                        playsinline>
-
-                        <source
-                            src="{{ url_for('static', filename='videos/' + video.url_encoded) }}"
-                            type="video/mp4">
-
-                    </video>
-
-                    <div class="play-overlay">
-
-                        <div class="play-button"></div>
-
-                    </div>
-
-                </div>
-
-                <p class="video-title">
-                    {{ video.filename }}
+                <p class="category-label">
+                    {{ selected_category }}
                 </p>
 
             </div>
 
-            {% else %}
 
-            <p class="empty-work">
-                No videos found in the folder.
-            </p>
+            <!-- =========================
+                 VIDEOS
+            ========================= -->
 
-            {% endfor %}
+            <div class="videos-grid">
 
-        </section>
+                {% for video in videos %}
 
-    </main>
+                <div class="video-card">
+
+                    <video controls>
+
+                        <source
+                            src="{{ url_for('static', filename='videos/' + selected_category + '/' + video.url_encoded) }}"
+                            type="video/mp4"
+                        >
+
+                        Your browser does not support the video tag.
+
+                    </video>
 
 
-    <!-- VIDEO MODAL -->
+                    <p class="video-title">
+                        {{ video.filename }}
+                    </p>
 
-    <div
-        class="video-modal"
-        id="videoModal">
+                </div>
 
-        <div class="modal-content">
+                {% else %}
 
-            <button
-                class="close-modal"
-                id="closeModal">
-                ×
-            </button>
+                <p class="no-videos">
+                    No videos found in this category.
+                </p>
 
-            <video
-                id="modalVideo"
-                controls
-                playsinline>
-            </video>
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
 
         </div>
 
-    </div>
+    </section>
 
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
 
     <script>
 
-        /* ================= PAGE TRANSITION ================= */
+        /* =================================================
+           PAGE TRANSITION
+        ================================================= */
 
         const transition =
             document.getElementById(
                 "pageTransition"
             );
 
-        const links =
-            document.querySelectorAll("a");
+
+        let isTransitioning =
+            false;
 
 
-        links.forEach(link => {
+        document
+            .querySelectorAll("a")
+            .forEach(link => {
 
-            link.addEventListener(
-                "click",
-                function(event) {
 
-                    const href =
-                        this.getAttribute("href");
+                link.addEventListener(
+                    "click",
+                    function(event) {
 
-                    if (
-                        !href ||
-                        href.startsWith("#") ||
-                        href.startsWith("mailto:") ||
-                        href.startsWith("tel:") ||
-                        href.startsWith("http")
-                    ) {
-                        return;
+
+                        const href =
+                            this.getAttribute(
+                                "href"
+                            );
+
+
+                        /* Empty link */
+
+                        if (!href) {
+                            return;
+                        }
+
+
+                        /* Anchor */
+
+                        if (
+                            href.startsWith("#")
+                        ) {
+                            return;
+                        }
+
+
+                        /* Email */
+
+                        if (
+                            href.startsWith("mailto:")
+                        ) {
+                            return;
+                        }
+
+
+                        /* Phone */
+
+                        if (
+                            href.startsWith("tel:")
+                        ) {
+                            return;
+                        }
+
+
+                        /* External links */
+
+                        if (
+                            href.startsWith("http://") ||
+                            href.startsWith("https://")
+                        ) {
+                            return;
+                        }
+
+
+                        /* Current page */
+
+                        if (
+                            href ===
+                            window.location.pathname
+                        ) {
+                            return;
+                        }
+
+
+                        /* Prevent double click */
+
+                        if (
+                            isTransitioning
+                        ) {
+
+                            event.preventDefault();
+
+                            return;
+                        }
+
+
+                        event.preventDefault();
+
+
+                        isTransitioning =
+                            true;
+
+
+                        /* Restart animation */
+
+                        transition.classList.remove(
+                            "enter"
+                        );
+
+
+                        void transition.offsetWidth;
+
+
+                        transition.classList.add(
+                            "enter"
+                        );
+
+
+                        /* Navigate */
+
+                        setTimeout(
+                            () => {
+
+                                window.location.href =
+                                    href;
+
+                            },
+                            650
+                        );
+
                     }
 
-                    if (
-                        href ===
-                        window.location.pathname
-                    ) {
-                        return;
-                    }
+                );
 
-                    event.preventDefault();
+            });
 
-                    transition.classList.remove(
-                        "enter"
-                    );
 
-                    void transition.offsetWidth;
-
-                    transition.classList.add(
-                        "enter"
-                    );
-
-                    setTimeout(() => {
-
-                        window.location.href =
-                            href;
-
-                    }, 650);
-
-                }
-            );
-
-        });
-
+        /* =================================================
+           RESET TRANSITION
+        ================================================= */
 
         window.addEventListener(
             "pageshow",
@@ -913,179 +1071,15 @@
                 transition.style.transform =
                     "translateY(100%)";
 
-            }
-        );
-
-
-        /* ================= SCROLL REVEAL ================= */
-
-        const cards =
-            document.querySelectorAll(
-                ".video-card"
-            );
-
-        const observer =
-            new IntersectionObserver(
-                (entries) => {
-
-                    entries.forEach(
-                        entry => {
-
-                            if (
-                                entry.isIntersecting
-                            ) {
-
-                                const card =
-                                    entry.target;
-
-                                const index =
-                                    [...cards]
-                                    .indexOf(card);
-
-                                setTimeout(
-                                    () => {
-
-                                        card.classList.add(
-                                            "show"
-                                        );
-
-                                    },
-                                    index * 150
-                                );
-
-                                observer.unobserve(
-                                    card
-                                );
-
-                            }
-
-                        }
-                    );
-
-                },
-                {
-                    threshold: .12
-                }
-            );
-
-
-        cards.forEach(card => {
-
-            observer.observe(card);
-
-        });
-
-
-        /* ================= VIDEO MODAL ================= */
-
-        const modal =
-            document.getElementById(
-                "videoModal"
-            );
-
-        const modalVideo =
-            document.getElementById(
-                "modalVideo"
-            );
-
-        const closeModal =
-            document.getElementById(
-                "closeModal"
-            );
-
-
-        cards.forEach(card => {
-
-            card.addEventListener(
-                "click",
-                () => {
-
-                    const videoUrl =
-                        card.dataset.video;
-
-                    modalVideo.src =
-                        videoUrl;
-
-                    modal.classList.add(
-                        "active"
-                    );
-
-                    document.body.style.overflow =
-                        "hidden";
-
-                    modalVideo
-                        .play()
-                        .catch(() => {});
-
-                }
-            );
-
-        });
-
-
-        function closeVideoModal() {
-
-            modal.classList.remove(
-                "active"
-            );
-
-            modalVideo.pause();
-
-            modalVideo.currentTime = 0;
-
-            modalVideo.removeAttribute(
-                "src"
-            );
-
-            modalVideo.load();
-
-            document.body.style.overflow =
-                "";
-
-        }
-
-
-        closeModal.addEventListener(
-            "click",
-            event => {
-
-                event.stopPropagation();
-
-                closeVideoModal();
-
-            }
-        );
-
-
-        modal.addEventListener(
-            "click",
-            event => {
-
-                if (
-                    event.target === modal
-                ) {
-                    closeVideoModal();
-                }
-
-            }
-        );
-
-
-        document.addEventListener(
-            "keydown",
-            event => {
-
-                if (
-                    event.key === "Escape"
-                ) {
-                    closeVideoModal();
-                }
+                isTransitioning =
+                    false;
 
             }
         );
 
     </script>
 
+
 </body>
 
-</html>
+</html> 
