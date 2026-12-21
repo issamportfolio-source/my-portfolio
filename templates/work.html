@@ -1,23 +1,16 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>My Work | Issam El-Boudy</title>
 
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 
     <style>
-
         html {
             scroll-behavior: smooth;
         }
@@ -26,10 +19,7 @@
             overflow-x: hidden;
         }
 
-
-        /* =========================
-           NAVBAR
-        ========================= */
+        /* NAVBAR */
 
         .navbar {
             position: relative;
@@ -51,7 +41,6 @@
             z-index: 100001;
             display: inline-block;
             cursor: pointer;
-            pointer-events: auto;
             transition: all .3s ease;
         }
 
@@ -68,722 +57,341 @@
                 #ff6666,
                 #8b0000
             );
-
             background-size: 300% auto;
-
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-
             animation: gradientMove 4s linear infinite;
         }
 
         @keyframes gradientMove {
-
             0% {
                 background-position: 0% center;
             }
-
             100% {
                 background-position: 300% center;
             }
-
         }
 
-
-        /* =====================================================
-           PAGE TRANSITION
-           SAME AS ABOUT / CONTACT
-        ===================================================== */
+        /* PAGE TRANSITION */
 
         .page-transition {
-
-            position:
-                fixed;
-
-            inset:
-                0;
-
-            z-index:
-                9999999;
-
-            background:
-                #080808;
-
-            transform:
-                translateY(100%);
-
-            pointer-events:
-                none;
-
-            overflow:
-                hidden;
+            position: fixed;
+            inset: 0;
+            z-index: 9999999;
+            background: #080808;
+            transform: translateY(100%);
+            pointer-events: none;
+            overflow: hidden;
         }
-
 
         .page-transition::before {
-
-            content:
-                "";
-
-            position:
-                absolute;
-
-            inset:
-                0;
-
-            background:
-                radial-gradient(
-                    circle at 50% 50%,
-                    rgba(255, 0, 0, 0.55),
-                    transparent 35%
-                );
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle at 50% 50%,
+                rgba(255, 0, 0, 0.55),
+                transparent 35%
+            );
         }
-
 
         .transition-logo {
-
-            position:
-                absolute;
-
-            top:
-                50%;
-
-            left:
-                50%;
-
-            transform:
-                translate(-50%, -40%);
-
-            color:
-                #ffffff;
-
-            font-size:
-                clamp(40px, 7vw, 100px);
-
-            font-weight:
-                900;
-
-            letter-spacing:
-                10px;
-
-            opacity:
-                0;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -40%);
+            color: #ffffff;
+            font-size: clamp(40px, 7vw, 100px);
+            font-weight: 900;
+            letter-spacing: 10px;
+            opacity: 0;
         }
-
 
         .page-transition.enter {
-
-            animation:
-                transitionEnter 0.75s
-                cubic-bezier(.77, 0, .18, 1)
-                forwards;
+            animation: transitionEnter .75s
+                cubic-bezier(.77, 0, .18, 1) forwards;
         }
 
-
-        .page-transition.enter
-        .transition-logo {
-
-            animation:
-                transitionLogo 0.75s ease forwards;
+        .page-transition.enter .transition-logo {
+            animation: transitionLogo .75s ease forwards;
         }
-
 
         @keyframes transitionEnter {
-
             0% {
-
-                transform:
-                    translateY(100%);
+                transform: translateY(100%);
             }
-
             100% {
-
-                transform:
-                    translateY(0);
+                transform: translateY(0);
             }
-
         }
-
 
         @keyframes transitionLogo {
-
             0% {
-
-                opacity:
-                    0;
-
-                transform:
-                    translate(-50%, -40%);
+                opacity: 0;
+                transform: translate(-50%, -40%);
             }
-
             40% {
-
-                opacity:
-                    1;
-
-                transform:
-                    translate(-50%, -50%);
+                opacity: 1;
+                transform: translate(-50%, -50%);
             }
-
             100% {
-
-                opacity:
-                    0;
-
-                transform:
-                    translate(-50%, -60%);
+                opacity: 0;
+                transform: translate(-50%, -60%);
             }
-
         }
 
-
-        /* =========================
-           WORK
-        ========================= */
+        /* WORK PAGE */
 
         .work-page {
-
             min-height: 100vh;
-
-            padding:
-                120px 80px;
-
-            background-color:
-                #0a0a0a;
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
+            padding: 120px 80px;
+            background-color: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-
-
-        /* =========================
-           GLASS CONTAINER
-           SAME EFFECT AS CONTACT
-        ========================= */
 
         .work-container {
-
-            width:
-                100%;
-
-            max-width:
-                1400px;
-
-            margin:
-                0 auto;
-
-            text-align:
-                center;
-
-            padding:
-                70px 50px;
-
-            border:
-                1px solid #222;
-
-            border-radius:
-                25px;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(255, 0, 0, .07),
-                    rgba(255, 255, 255, .015)
-                );
-
-            box-shadow:
-                0 30px 100px
-                rgba(0, 0, 0, .4);
-
-            opacity:
-                0;
-
-            transform:
-                translateY(60px)
-                scale(.96);
-
-            filter:
-                blur(5px);
-
-            animation:
-                workContainerIn 1s
-                cubic-bezier(.2,.8,.2,1)
-                forwards;
-
-            animation-delay:
-                .25s;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 70px 50px;
+            border: 1px solid #222;
+            border-radius: 25px;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 0, 0, .07),
+                rgba(255, 255, 255, .015)
+            );
+            box-shadow: 0 30px 100px rgba(0, 0, 0, .4);
+            opacity: 0;
+            transform: translateY(60px) scale(.96);
+            filter: blur(5px);
+            animation: workContainerIn 1s
+                cubic-bezier(.2,.8,.2,1) forwards;
+            animation-delay: .25s;
         }
-
 
         @keyframes workContainerIn {
-
             to {
-
-                opacity:
-                    1;
-
-                transform:
-                    translateY(0)
-                    scale(1);
-
-                filter:
-                    blur(0);
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
             }
-
         }
-
 
         .work-tag {
-
-            color:
-                #ff0000;
-
-            font-size:
-                13px;
-
-            font-weight:
-                800;
-
-            letter-spacing:
-                5px;
-
-            margin-bottom:
-                20px;
+            color: #ff0000;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
         }
 
-
-        /* =========================
-           MY WORK TITLE
-           SAME AS ABOUT
-        ========================= */
+        /* TITLE */
 
         .work-title {
-
-            font-family:
-                'Plus Jakarta Sans',
-                sans-serif;
-
-            font-size:
-                clamp(55px, 9vw, 125px);
-
-            line-height:
-                0.88;
-
-            font-weight:
-                900;
-
-            letter-spacing:
-                -5px;
-
-            margin:
-                0 auto 65px;
-
-            text-transform:
-                uppercase;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    #ffffff,
-                    #ff2020,
-                    #ffffff,
-                    #ff2020,
-                    #ffffff
-                );
-
-            background-size:
-                250%;
-
-            -webkit-background-clip:
-                text;
-
-            -webkit-text-fill-color:
-                transparent;
-
-            background-clip:
-                text;
-
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(55px, 9vw, 125px);
+            line-height: .88;
+            font-weight: 900;
+            letter-spacing: -5px;
+            margin: 0 auto 65px;
+            text-transform: uppercase;
+            background: linear-gradient(
+                90deg,
+                #ffffff,
+                #ff2020,
+                #ffffff,
+                #ff2020,
+                #ffffff
+            );
+            background-size: 250%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             animation:
                 workTitleGradient 5s linear infinite,
                 workTitleIn 1s ease forwards;
-
-            opacity:
-                0;
+            opacity: 0;
         }
-
 
         @keyframes workTitleIn {
-
             from {
-
-                opacity:
-                    0;
-
-                transform:
-                    translateY(50px)
-                    scale(.95);
+                opacity: 0;
+                transform: translateY(50px) scale(.95);
             }
-
             to {
-
-                opacity:
-                    1;
-
-                transform:
-                    translateY(0)
-                    scale(1);
+                opacity: 1;
+                transform: translateY(0) scale(1);
             }
-
         }
-
 
         @keyframes workTitleGradient {
-
             0% {
-
-                background-position:
-                    0%;
+                background-position: 0%;
             }
-
             100% {
-
-                background-position:
-                    200%;
+                background-position: 200%;
             }
-
         }
 
-
-        /* =========================
-           CATEGORIES
-        ========================= */
+        /* CATEGORIES */
 
         .work-categories {
-
-            display:
-                flex;
-
-            flex-wrap:
-                wrap;
-
-            justify-content:
-                center;
-
-            gap:
-                18px;
-
-            margin-bottom:
-                60px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 60px;
         }
-
 
         .category-button {
-
-            display:
-                inline-flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            min-width:
-                150px;
-
-            padding:
-                18px 30px;
-
-            border:
-                1px solid rgba(255,255,255,.15);
-
-            border-radius:
-                50px;
-
-            color:
-                #ffffff;
-
-            text-decoration:
-                none;
-
-            font-size:
-                14px;
-
-            font-weight:
-                700;
-
-            letter-spacing:
-                2px;
-
-            transition:
-                all .35s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 150px;
+            padding: 18px 30px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: all .35s ease;
         }
-
 
         .category-button:hover {
-
-            background:
-                #ff0000;
-
-            border-color:
-                #ff0000;
-
-            transform:
-                translateY(-5px);
-
-            box-shadow:
-                0 10px 30px
-                rgba(255,0,0,.25);
+            background: #ff0000;
+            border-color: #ff0000;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,0,0,.25);
         }
-
 
         .category-button.active {
-
-            background:
-                #ff0000;
-
-            border-color:
-                #ff0000;
-
-            box-shadow:
-                0 10px 30px
-                rgba(255,0,0,.3);
+            background: #ff0000;
+            border-color: #ff0000;
+            box-shadow: 0 10px 30px rgba(255,0,0,.3);
         }
 
-
-        /* =========================
-           SELECTED CATEGORY
-        ========================= */
+        /* SELECTED CATEGORY */
 
         .selected-category {
-
-            margin-bottom:
-                35px;
+            margin-bottom: 35px;
         }
-
 
         .category-label {
-
-            color:
-                #ff0000;
-
-            font-size:
-                13px;
-
-            font-weight:
-                800;
-
-            letter-spacing:
-                5px;
+            color: #ff0000;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 5px;
         }
 
+        /* GOOGLE DRIVE */
 
-        /* =========================
-           VIDEOS
-        ========================= */
-
-        .videos-grid {
-
-            display:
-                grid;
-
-            grid-template-columns:
-                repeat(3, minmax(0, 1fr));
-
-            gap:
-                30px;
-
-            width:
-                100%;
+        .drive-link-card {
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 55px 30px;
+            background: #121212;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 18px;
+            transition: all .4s ease;
         }
 
-
-        .video-card {
-
-            width:
-                100%;
-
-            background:
-                #121212;
-
-            border-radius:
-                12px;
-
-            overflow:
-                hidden;
-
-            border:
-                1px solid rgba(255,255,255,.08);
-
-            transition:
-                transform .4s ease,
-                border-color .4s ease;
+        .drive-link-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,0,0,.6);
+            box-shadow: 0 15px 45px rgba(255,0,0,.12);
         }
 
-
-        .video-card:hover {
-
-            transform:
-                translateY(-5px);
-
-            border-color:
-                rgba(255,255,255,.25);
+        .drive-link-description {
+            color: #aaa;
+            font-size: 15px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
         }
 
-
-        .video-card video {
-
-            width:
-                100%;
-
-            height:
-                auto;
-
-            display:
-                block;
-
-            background:
-                #000;
+        .drive-link-button {
+            display: inline-block;
+            padding: 18px 35px;
+            background: #ff0000;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            transition: all .35s ease;
         }
 
-
-        .video-title {
-
-            padding:
-                20px;
-
-            font-size:
-                15px;
-
-            font-weight:
-                500;
-
-            color:
-                #e4e4e7;
-
-            letter-spacing:
-                .5px;
+        .drive-link-button:hover {
+            background: #fff;
+            color: #ff0000;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(255,0,0,.3);
         }
 
-
-        .no-videos {
-
-            color:
-                #777;
-
-            font-size:
-                16px;
+        .drive-link-note {
+            color: #777;
+            font-size: 13px;
+            margin-top: 22px;
         }
 
-
-        /* =========================
-           MOBILE
-        ========================= */
+        /* MOBILE */
 
         @media (max-width: 900px) {
-
             .work-page {
-
-                padding:
-                    100px 40px;
+                padding: 100px 40px;
             }
-
 
             .work-container {
-
-                padding:
-                    55px 35px;
+                padding: 55px 35px;
             }
-
-
-            .videos-grid {
-
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
         }
-
 
         @media (max-width: 600px) {
-
             .work-page {
-
-                padding:
-                    80px 25px;
+                padding: 80px 25px;
             }
-
 
             .work-container {
-
-                padding:
-                    45px 20px;
-
-                border-radius:
-                    22px;
+                padding: 45px 20px;
+                border-radius: 22px;
             }
-
 
             .work-categories {
-
-                gap:
-                    12px;
+                gap: 12px;
             }
-
 
             .category-button {
-
-                min-width:
-                    120px;
-
-                padding:
-                    15px 20px;
-
-                font-size:
-                    12px;
+                min-width: 120px;
+                padding: 15px 20px;
+                font-size: 12px;
             }
 
-
-            .videos-grid {
-
-                grid-template-columns:
-                    1fr;
+            .drive-link-button {
+                padding: 16px 20px;
+                font-size: 11px;
             }
-
         }
-
     </style>
-
 </head>
-
 
 <body>
 
+    <!-- PAGE TRANSITION -->
 
-    <!-- =====================================================
-         PAGE TRANSITION
-    ===================================================== -->
-
-    <div
-        class="page-transition"
-        id="pageTransition">
-
+    <div class="page-transition" id="pageTransition">
         <div class="transition-logo">
             ISSAM
         </div>
-
     </div>
 
-
-    <!-- =========================
-         NAVBAR
-    ========================= -->
+    <!-- NAVBAR -->
 
     <nav class="navbar">
 
@@ -791,33 +399,16 @@
             ISSAM
         </div>
 
-
         <div class="nav-links">
-
-            <a href="/">
-                HOME
-            </a>
-
-            <a href="/work">
-                WORK
-            </a>
-
-            <a href="/about">
-                ABOUT
-            </a>
-
-            <a href="/contact">
-                CONTACT
-            </a>
-
+            <a href="/">HOME</a>
+            <a href="/work">WORK</a>
+            <a href="/about">ABOUT</a>
+            <a href="/contact">CONTACT</a>
         </div>
 
     </nav>
 
-
-    <!-- =========================
-         WORK
-    ========================= -->
+    <!-- WORK -->
 
     <section class="work-page">
 
@@ -827,15 +418,11 @@
                 SELECTED WORK
             </p>
 
-
             <h1 class="work-title">
                 MY WORK
             </h1>
 
-
-            <!-- =========================
-                 CATEGORIES
-            ========================= -->
+            <!-- CATEGORIES -->
 
             <div class="work-categories">
 
@@ -852,10 +439,7 @@
 
             </div>
 
-
-            <!-- =========================
-                 SELECTED CATEGORY
-            ========================= -->
+            <!-- SELECTED CATEGORY -->
 
             {% if selected_category %}
 
@@ -867,42 +451,27 @@
 
             </div>
 
+            <!-- GOOGLE DRIVE FOLDER LINK -->
 
-            <!-- =========================
-                 VIDEOS
-            ========================= -->
+            <div class="drive-link-card">
 
-            <div class="videos-grid">
-
-                {% for video in videos %}
-
-                <div class="video-card">
-
-                    <video controls>
-
-                        <source
-                            src="{{ url_for('static', filename='videos/' + selected_category + '/' + video.url_encoded) }}"
-                            type="video/mp4"
-                        >
-
-                        Your browser does not support the video tag.
-
-                    </video>
-
-
-                    <p class="video-title">
-                        {{ video.filename }}
-                    </p>
-
-                </div>
-
-                {% else %}
-
-                <p class="no-videos">
-                    No videos found in this category.
+                <p class="drive-link-description">
+                    OPEN THE {{ selected_category }} PORTFOLIO
                 </p>
 
-                {% endfor %}
+                <a
+                    class="drive-link-button"
+                    href="{{ drive_link }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    OPEN {{ selected_category }} ON GOOGLE DRIVE
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+                <p class="drive-link-note">
+                    Videos are hosted on Google Drive.
+                </p>
 
             </div>
 
@@ -912,174 +481,77 @@
 
     </section>
 
-
-    <!-- =====================================================
-         JAVASCRIPT
-    ===================================================== -->
+    <!-- JAVASCRIPT -->
 
     <script>
 
-        /* =================================================
-           PAGE TRANSITION
-        ================================================= */
-
         const transition =
-            document.getElementById(
-                "pageTransition"
-            );
+            document.getElementById("pageTransition");
 
-
-        let isTransitioning =
-            false;
-
+        let isTransitioning = false;
 
         document
             .querySelectorAll("a")
             .forEach(link => {
 
+                link.addEventListener("click", function(event) {
 
-                link.addEventListener(
-                    "click",
-                    function(event) {
+                    const href = this.getAttribute("href");
 
+                    if (!href) return;
 
-                        const href =
-                            this.getAttribute(
-                                "href"
-                            );
+                    if (href.startsWith("#")) return;
 
+                    if (href.startsWith("mailto:")) return;
 
-                        /* Empty link */
+                    if (href.startsWith("tel:")) return;
 
-                        if (!href) {
-                            return;
-                        }
-
-
-                        /* Anchor */
-
-                        if (
-                            href.startsWith("#")
-                        ) {
-                            return;
-                        }
-
-
-                        /* Email */
-
-                        if (
-                            href.startsWith("mailto:")
-                        ) {
-                            return;
-                        }
-
-
-                        /* Phone */
-
-                        if (
-                            href.startsWith("tel:")
-                        ) {
-                            return;
-                        }
-
-
-                        /* External links */
-
-                        if (
-                            href.startsWith("http://") ||
-                            href.startsWith("https://")
-                        ) {
-                            return;
-                        }
-
-
-                        /* Current page */
-
-                        if (
-                            href ===
-                            window.location.pathname
-                        ) {
-                            return;
-                        }
-
-
-                        /* Prevent double click */
-
-                        if (
-                            isTransitioning
-                        ) {
-
-                            event.preventDefault();
-
-                            return;
-                        }
-
-
-                        event.preventDefault();
-
-
-                        isTransitioning =
-                            true;
-
-
-                        /* Restart animation */
-
-                        transition.classList.remove(
-                            "enter"
-                        );
-
-
-                        void transition.offsetWidth;
-
-
-                        transition.classList.add(
-                            "enter"
-                        );
-
-
-                        /* Navigate */
-
-                        setTimeout(
-                            () => {
-
-                                window.location.href =
-                                    href;
-
-                            },
-                            650
-                        );
-
+                    // External links: Google Drive opens normally
+                    if (
+                        href.startsWith("http://") ||
+                        href.startsWith("https://")
+                    ) {
+                        return;
                     }
 
-                );
+                    if (href === window.location.pathname) {
+                        return;
+                    }
+
+                    if (isTransitioning) {
+                        event.preventDefault();
+                        return;
+                    }
+
+                    event.preventDefault();
+
+                    isTransitioning = true;
+
+                    transition.classList.remove("enter");
+
+                    void transition.offsetWidth;
+
+                    transition.classList.add("enter");
+
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 650);
+
+                });
 
             });
 
+        window.addEventListener("pageshow", () => {
 
-        /* =================================================
-           RESET TRANSITION
-        ================================================= */
+            transition.classList.remove("enter");
 
-        window.addEventListener(
-            "pageshow",
-            () => {
+            transition.style.transform = "translateY(100%)";
 
-                transition.classList.remove(
-                    "enter"
-                );
+            isTransitioning = false;
 
-                transition.style.transform =
-                    "translateY(100%)";
-
-                isTransitioning =
-                    false;
-
-            }
-        );
+        });
 
     </script>
 
-
 </body>
-
-</html> 
+</html>
