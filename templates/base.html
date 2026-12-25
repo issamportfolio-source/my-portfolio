@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% set page_title %}{% block title %}Issam El-Boudy | Video Editor & Filmmaker{% endblock %}{% endset %}
+    {% set description = "Issam El-Boudy, video editor and filmmaker. UGC, events, restaurants and tech videos." %}
+
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ description }}">
+    <meta name="theme-color" content="#050505">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ request.base_url }}">
+    <meta property="og:image" content="{{ url_for('static', filename='images/og-image.jpg', _external=True) }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@800&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">ISSAM</a>
+
+        <div class="nav-links">
+            {% for href, label in [("/", "HOME"), ("/work", "WORK"), ("/about", "ABOUT"), ("/contact", "CONTACT")] %}
+            {% set active = request.path == href or (href != "/" and request.path.startswith(href + "/")) %}
+            <a href="{{ href }}"{% if active %} class="active" aria-current="page"{% endif %}>{{ label }}</a>
+            {% endfor %}
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <div class="page-transition" id="pageTransition" aria-hidden="true">
+        <div class="transition-logo">ISSAM</div>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+{% macro video_grid(videos) %}
+<div class="videos-grid">
+    {% for video in videos %}
+    <button type="button" class="video-card{% if video.wide %} wide{% endif %}"
+            data-video="{{ video.id }}" aria-label="Play {{ video.title }}">
+        {% if video.thumb %}
+        <img src="{{ url_for('static', filename='thumbs/' ~ video.id ~ '.webp') }}" alt="" loading="lazy">
+        {% endif %}
+        <span class="play-icon" aria-hidden="true"></span>
+        <span class="video-info">
+            <span class="video-category">{{ video.category }}</span>
+            <span class="video-title">{{ video.title }}</span>
+        </span>
+    </button>
+    {% endfor %}
+</div>
+
+<dialog class="video-modal" id="videoModal" aria-label="Video player">
+    <button type="button" class="modal-close" aria-label="Close video">&times;</button>
+    <div class="modal-player"></div>
+</dialog>
+{% endmacro %}
