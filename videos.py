@@ -56,7 +56,7 @@ FEATURED = [
     '1Bxb4g8Jfgx-YTfI4DiZONMXiLQiZT9uX',
     '1gjfPly9Bd57UmG09n7HWWbyL_LSC3QGA',
     '1Z9ATJwnsNiyRSThThVpJpRy5FYsSNYx3',
-    '1yIJDM2-JCsWYUG-7kBEeE9KNqs6xt3qa',
+    'dr-ferdaouss-01',
     '1CQB4mm1uWQIL_uxTg4JIy7qYRUxT4zJN',
     '1XrPbnjBlzIRboODLVMaq5MuDLm0GKk2p',
     '1_VGyxNo3Y2ymbLTziI15w5TGAdYiFQch',
