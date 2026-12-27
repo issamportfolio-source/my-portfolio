@@ -11,7 +11,6 @@ VIDEOS = [
     {'id': 'dr-ferdaouss-01', 'title': "Dr. Ferdaouss — L'implant dentaire", 'category': 'UGC', 'wide': False, 'thumb': True, 'local': True},
     {'id': 'dr-ferdaouss-05', 'title': 'Dr. Ferdaouss — Dental Solutions', 'category': 'UGC', 'wide': False, 'thumb': True, 'local': True},
     {'id': '1Bxb4g8Jfgx-YTfI4DiZONMXiLQiZT9uX', 'title': 'Elfin Smartwatch', 'category': 'UGC', 'wide': False, 'thumb': True},
-    {'id': '1yIJDM2-JCsWYUG-7kBEeE9KNqs6xt3qa', 'title': 'Dar Lfla7 — EP 2', 'category': 'UGC', 'wide': False, 'thumb': True},
     {'id': '1XrPbnjBlzIRboODLVMaq5MuDLm0GKk2p', 'title': 'Mon Visa', 'category': 'UGC', 'wide': False, 'thumb': True},
     {'id': '1GsQawv_6TBvQSb7FWkRKVU7MbICzB7Ku', 'title': 'Kieslect Adjustable Earbuds', 'category': 'UGC', 'wide': False, 'thumb': True},
     {'id': '1qjXQ-cFIF-hzsEwXlT5BOKYI7hkKMGC5', 'title': 'Atlantique', 'category': 'UGC', 'wide': False, 'thumb': True},
