@@ -1,11 +1,15 @@
 """Videos shown on the site.
 
-id: the part of the Google Drive link after /file/d/
+id: the part of the Google Drive link after /file/d/, or the file name (without
+    .mp4) for a video stored in public/videos/
+local: True for a video stored in public/videos/
 wide: True for 16:9 videos, False for vertical ones
 thumb: True when static/thumbs/<id>.webp exists
 """
 
 VIDEOS = [
+    {'id': 'dr-ferdaouss-01', 'title': "Dr. Ferdaouss — L'implant dentaire", 'category': 'UGC', 'wide': False, 'thumb': True, 'local': True},
+    {'id': 'dr-ferdaouss-05', 'title': 'Dr. Ferdaouss — Dental Solutions', 'category': 'UGC', 'wide': False, 'thumb': True, 'local': True},
     {'id': '1Bxb4g8Jfgx-YTfI4DiZONMXiLQiZT9uX', 'title': 'Elfin Smartwatch', 'category': 'UGC', 'wide': False, 'thumb': True},
     {'id': '1yIJDM2-JCsWYUG-7kBEeE9KNqs6xt3qa', 'title': 'Dar Lfla7 — EP 2', 'category': 'UGC', 'wide': False, 'thumb': True},
     {'id': '1XrPbnjBlzIRboODLVMaq5MuDLm0GKk2p', 'title': 'Mon Visa', 'category': 'UGC', 'wide': False, 'thumb': True},

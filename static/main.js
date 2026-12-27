@@ -34,14 +34,27 @@ const modal = document.getElementById("videoModal");
 if (modal) {
     const player = modal.querySelector(".modal-player");
 
+    const createPlayer = card => {
+        const { src, video: driveId } = card.dataset;
+        const element = document.createElement(src ? "video" : "iframe");
+
+        if (src) {
+            element.controls = true;
+            element.autoplay = true;
+            element.playsInline = true;
+            element.src = src;
+        } else {
+            element.allow = "autoplay; fullscreen";
+            element.src = `https://drive.google.com/file/d/${driveId}/preview`;
+        }
+
+        element.title = card.querySelector(".video-title").textContent;
+        return element;
+    };
+
     document.querySelectorAll("[data-video]").forEach(card => {
         card.addEventListener("click", () => {
-            const frame = document.createElement("iframe");
-            frame.src = `https://drive.google.com/file/d/${card.dataset.video}/preview`;
-            frame.allow = "autoplay; fullscreen";
-            frame.title = card.querySelector(".video-title").textContent;
-
-            player.replaceChildren(frame);
+            player.replaceChildren(createPlayer(card));
             modal.classList.toggle("wide", card.classList.contains("wide"));
             modal.showModal();
         });
@@ -54,6 +67,9 @@ if (modal) {
         if (event.target === modal) modal.close();
     });
 
-    // Removing the iframe stops the sound
-    modal.addEventListener("close", () => player.replaceChildren());
+    // Stop the sound: a removed <video> can keep playing, an iframe cannot
+    modal.addEventListener("close", () => {
+        player.querySelector("video")?.pause();
+        player.replaceChildren();
+    });
 }

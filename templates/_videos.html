@@ -2,7 +2,7 @@
 <div class="videos-grid">
     {% for video in videos %}
     <button type="button" class="video-card{% if video.wide %} wide{% endif %}"
-            data-video="{{ video.id }}" aria-label="Play {{ video.title }}">
+            data-video="{{ video.id }}"{% if video.local %} data-src="/videos/{{ video.id }}.mp4"{% endif %} aria-label="Play {{ video.title }}">
         {% if video.thumb %}
         <img src="{{ url_for('static', filename='thumbs/' ~ video.id ~ '.webp') }}" alt="" loading="lazy">
         {% endif %}

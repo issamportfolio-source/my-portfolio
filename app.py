@@ -1,6 +1,6 @@
 import os
 
-from flask import Flask, redirect, render_template, url_for
+from flask import Flask, redirect, render_template, send_from_directory, url_for
 
 from videos import FEATURED, VIDEOS
 
@@ -51,6 +51,13 @@ def work_category(category):
         videos=[v for v in VIDEOS if v["category"] == category],
         drive_link=DRIVE_FOLDERS[category]
     )
+
+
+# On Vercel, files in public/ are served by the CDN before reaching this route.
+# It is only used when running the site locally.
+@app.route("/videos/<path:filename>")
+def video_file(filename):
+    return send_from_directory(os.path.join(app.root_path, "public", "videos"), filename)
 
 
 @app.route("/about")
